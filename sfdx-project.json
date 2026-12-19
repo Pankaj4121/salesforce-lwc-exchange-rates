@@ -1,0 +1,5 @@
+{
+  "packageDirectories": [{ "path": "force-app", "default": true }],
+  "name": "salesforce-lwc-exchange-rates",
+  "sourceApiVersion": "66.0"
+}

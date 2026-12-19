@@ -1,0 +1,42 @@
+<template>
+    <lightning-card title="Amount in other currencies" icon-name="standard:currency">
+        <lightning-button-icon
+            slot="actions"
+            icon-name="utility:refresh"
+            alternative-text="Refresh rates"
+            title="Refresh rates"
+            disabled={isLoading}
+            onclick={handleRefresh}
+        ></lightning-button-icon>
+
+        <div class="slds-p-horizontal_medium slds-is-relative">
+            <template lwc:if={isLoading}>
+                <lightning-spinner alternative-text="Loading exchange rates" size="small"></lightning-spinner>
+                <p>Loading exchange rates</p>
+            </template>
+            <template lwc:elseif={errorMessage}>
+                <p class="slds-text-color_error" role="alert" data-id="error">{errorMessage}</p>
+            </template>
+            <template lwc:elseif={hasNoAmount}>
+                <p data-id="no-amount">Add an Amount to this opportunity to see it in other currencies.</p>
+            </template>
+            <template lwc:else>
+                <dl class="slds-list_horizontal slds-wrap">
+                    <template for:each={convertedAmounts} for:item="item">
+                        <dt key={item.labelKey} class="slds-item_label slds-text-color_weak">{item.currencyCode}</dt>
+                        <dd key={item.currencyCode} class="slds-item_detail">
+                            <lightning-formatted-number
+                                value={item.amount}
+                                format-style="currency"
+                                currency-code={item.currencyCode}
+                            ></lightning-formatted-number>
+                        </dd>
+                    </template>
+                </dl>
+                <p class="slds-text-body_small slds-text-color_weak slds-m-top_small" data-id="rate-date">
+                    Reference rates from {rateDate}
+                </p>
+            </template>
+        </div>
+    </lightning-card>
+</template>
